@@ -2,20 +2,20 @@
 
 > Browser-side quantitative calculators for crypto perpetual funding rates, Perp vs CFD execution costs, dual-currency option yields, and delta-neutral basis sizing.
 
-Canonical URL: https://diyqiao.github.io/fundingedge-tools/
-Sister Suite: https://diyqiao.github.io/polyedge-tools/
+Canonical URL: https://fundingedgetools.com/
+Sister Suite: https://polyedgelab.com/
 
 ## Calculators
 
-- [Funding Rate Carry & Negative Bleed Calculator](https://diyqiao.github.io/fundingedge-tools/calculators/funding-rate-carry.html): Annualized APR/APY across 8h, 4h, and 1h settlement intervals, round-trip fee breakeven days, and negative funding drain visualization.
-- [Perp vs CFD All-In Cost Comparator](https://diyqiao.github.io/fundingedge-tools/calculators/perp-vs-cfd-cost.html): Compare perpetual futures (maker/taker bps, tight spreads, periodic funding) against CFD overnight financing swaps and find the horizon crossover point.
-- [Dual-Currency & Covered Option Yield Calculator](https://diyqiao.github.io/fundingedge-tools/calculators/dual-currency-yield.html): Calculate annualized premium yield, breakeven price, assignment trigger, and net payoff versus passive holding.
-- [Cash-and-Carry Basis Sizer](https://diyqiao.github.io/fundingedge-tools/calculators/cash-and-carry-sizer.html): Split total capital across spot and short perp margin, compute approximate liquidation buffer, and project net APR after fees.
+- [Funding Rate Carry & Negative Bleed Calculator](https://fundingedgetools.com/calculators/funding-rate-carry.html): Annualized APR/APY across 8h, 4h, and 1h settlement intervals, round-trip fee breakeven days, and negative funding drain visualization.
+- [Perp vs CFD All-In Cost Comparator](https://fundingedgetools.com/calculators/perp-vs-cfd-cost.html): Compare perpetual futures (maker/taker bps, tight spreads, periodic funding) against CFD overnight financing swaps and find the horizon crossover point.
+- [Dual-Currency & Covered Option Yield Calculator](https://fundingedgetools.com/calculators/dual-currency-yield.html): Calculate annualized premium yield, breakeven price, assignment trigger, and net payoff versus passive holding.
+- [Cash-and-Carry Basis Sizer](https://fundingedgetools.com/calculators/cash-and-carry-sizer.html): Split total capital across spot and short perp margin, compute approximate liquidation buffer, and project net APR after fees.
 
 ## Field Guides
 
-- [Managing Negative Funding Bleed](https://diyqiao.github.io/fundingedge-tools/guides/negative-funding-bleed.html): How short-interval funding resets (-0.05% to -0.15% every 4h) erode altcoin hedges and how to compute exit thresholds.
-- [Perpetual Futures vs CFD Execution](https://diyqiao.github.io/fundingedge-tools/guides/perp-vs-cfd-execution.html): Structural differences between maker/taker funding venues and dealer-quoted CFDs across holding periods.
+- [Managing Negative Funding Bleed](https://fundingedgetools.com/guides/negative-funding-bleed.html): How short-interval funding resets (-0.05% to -0.15% every 4h) erode altcoin hedges and how to compute exit thresholds.
+- [Perpetual Futures vs CFD Execution](https://fundingedgetools.com/guides/perp-vs-cfd-execution.html): Structural differences between maker/taker funding venues and dealer-quoted CFDs across holding periods.
 
 ## Core Formulas
 
@@ -27,5 +27,5 @@ Sister Suite: https://diyqiao.github.io/polyedge-tools/
 
 ## Legal & Pro Bundle
 
-- [Pro Research Toolkit ($29)](https://diyqiao.github.io/fundingedge-tools/pro-toolkit.html): Offline Python/CSV toolkit sold via Creem.io Merchant of Record (pending activation).
-- [Terms](https://diyqiao.github.io/fundingedge-tools/terms.html) | [Privacy](https://diyqiao.github.io/fundingedge-tools/privacy.html) | [Refund Policy](https://diyqiao.github.io/fundingedge-tools/refund.html)
+- [Pro Research Toolkit ($29)](https://fundingedgetools.com/pro-toolkit.html): Offline Python/CSV toolkit sold via Creem.io Merchant of Record (pending activation).
+- [Terms](https://fundingedgetools.com/terms.html) | [Privacy](https://fundingedgetools.com/privacy.html) | [Refund Policy](https://fundingedgetools.com/refund.html)

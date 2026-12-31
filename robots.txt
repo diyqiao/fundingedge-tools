@@ -25,4 +25,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://diyqiao.github.io/fundingedge-tools/sitemap.xml
+Sitemap: https://fundingedgetools.com/sitemap.xml
