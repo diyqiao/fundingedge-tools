@@ -28,7 +28,7 @@
       "@type": "Offer",
       "price": "29",
       "priceCurrency": "USD",
-      "availability": "https://schema.org/PreOrder"
+      "availability": "https://schema.org/InStock"
     }
   }
   </script>
@@ -52,10 +52,10 @@
 
   <main class="container">
     <section class="hero">
-      <span class="eyebrow">Offline Toolkit — Pending Checkout Activation</span>
+      <span class="eyebrow">Live Instant USDC Checkout — Card Rail Pending</span>
       <h1>FundingEdge Pro Research Toolkit ($29)</h1>
       <p class="lead">Move from single-contract browser checks to repeatable CSV batch runs. Pure Python standard library modules with unit tests and sample schedules — zero broker connections, zero wallet access, zero automated order execution.</p>
-      <div class="callout callout-warn">Checkout status: payment rails are currently pending live merchant verification. Selecting any option below opens an honest status notice and never charges you or simulates a completed order.</div>
+      <div class="callout callout-ok">Checkout status: instant USDC checkout on Polygon PoS and Solana SPL is live with on-chain verification and 24-hour signed downloads. Creem.io and Paddle card rails remain pending merchant verification and never charge you while pending.</div>
     </section>
 
     <section class="grid-2">
@@ -72,16 +72,27 @@
       </article>
 
       <article class="card">
-        <span class="badge badge-warn">Payment Rails</span>
+        <span class="badge badge-ok">Instant Delivery</span>
         <h2 class="spaced-top-sm">One-Time $29 Checkout Options</h2>
-        <p class="muted-copy">Managed centrally via <code class="inline-code">assets/monetization.config.js</code>.</p>
-        <div class="btn-row spaced-top">
-          <button type="button" class="btn btn-primary" data-checkout="creemPro">Creem.io MoR Checkout ($29 — Card / Apple Pay)</button>
-          <button type="button" class="btn" data-checkout="paddlePro">Backup MoR — Paddle Checkout ($29)</button>
-          <button type="button" class="btn" data-checkout="usdcPolygon">Direct USDC — Polygon PoS ($29)</button>
+        <p class="muted-copy">USDC transfers verify directly on-chain and unlock signed ZIP download links immediately. Managed via <code class="inline-code">assets/monetization.config.js</code>.</p>
+        <div class="btn-row spaced-top" style="flex-direction:column;align-items:stretch">
+          <button type="button" class="btn btn-primary" data-checkout="usdcPolygon">Instant USDC — Polygon PoS ($29)</button>
+          <button type="button" class="btn btn-primary" data-checkout="usdcSolana">Instant USDC — Solana SPL ($29)</button>
+          <button type="button" class="btn" data-checkout="creemPro">Creem.io MoR Checkout ($29 — Card / Apple Pay, Pending)</button>
+          <button type="button" class="btn" data-checkout="paddlePro">Backup MoR — Paddle Checkout ($29, Pending)</button>
         </div>
-        <p class="muted-copy spaced-top">Primary Merchant of Record: Creem.io (3.9% + $0.40, supports Polygon USDC and international bank payouts). Backup: Paddle (5% + $0.50).</p>
+        <p class="muted-copy spaced-top">Instant crypto rails accept native Polygon USDC or Solana SPL USDC ($28.50 minimum). Card MoR rail pending: Creem.io (3.9% + $0.40) and backup Paddle (5% + $0.50).</p>
       </article>
+    </section>
+
+    <section class="section card" aria-labelledby="bundle-heading">
+      <span class="badge badge-ok">Save $9</span>
+      <h2 id="bundle-heading" class="spaced-top-sm">Cross-Pack Quant Research Bundle ($49)</h2>
+      <p class="muted-copy">Includes both the <strong>FundingEdge Pro Research Toolkit</strong> and the <a href="https://polyedgelab.com/pro-toolkit.html">PolyEdge Pro Research Toolkit</a> (Gamma/CLOB/Data API v2 read-only scanner, NegRisk VWAP simulator, SQLite paper ledger, and GPU calibration notebooks) in one on-chain verification — $49 instead of $58 separately.</p>
+      <div class="btn-row spaced-top">
+        <button type="button" class="btn btn-primary" data-checkout="bundlePolygon">Buy Both Packs — Polygon USDC ($49)</button>
+        <button type="button" class="btn" data-checkout="bundleSolana">Buy Both Packs — Solana USDC ($49)</button>
+      </div>
     </section>
 
     <section class="section card" aria-labelledby="mor-heading">
