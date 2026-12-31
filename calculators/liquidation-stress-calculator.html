@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cross-Venue Liquidation Stress &amp; Failsafe Calculator — FundingEdge Tools</title>
+  <meta name="description" content="Simulate cross-exchange perpetual liquidation prices, short-leg margin depletion curves, safe notional caps, and 4-layer failsafe triggers under price shocks up to +200%." />
+  <link rel="canonical" href="https://fundingedgetools.com/calculators/liquidation-stress-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cross-Venue Liquidation Stress &amp; Failsafe Calculator" />
+  <meta property="og:description" content="Model dual-leg liquidation prices, exchange failsafe stops, and margin depletion from 0% to +200% price shocks." />
+  <meta property="og:url" content="https://fundingedgetools.com/calculators/liquidation-stress-calculator.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:image" content="https://fundingedgetools.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fundingedgetools.com/assets/og-card.png" />
+  <script>(function(){try{var t=localStorage.getItem("fundingedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cross-Venue Liquidation Stress & Failsafe Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why can a delta-neutral trade across two exchanges still be liquidated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Profit on the long leg sits on Exchange A and does not automatically top up collateral on Exchange B. If the price spikes sharply, the short leg can hit liquidation before you transfer margin." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should an exchange-side failsafe stop be placed?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Place a reduce-only stop below the short liquidation price, for example the lower of 1.85x entry or 72% of the theoretical short liquidation price, so an exchange closes the position even if local bots disconnect." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FE</span>FundingEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="funding-rate-carry.html">Funding Carry</a>
+        <a href="perp-vs-cfd-cost.html">Perp vs CFD</a>
+        <a href="dual-currency-yield.html">Dual Currency</a>
+        <a href="cash-and-carry-sizer.html">Basis Sizer</a>
+        <a class="active" href="liquidation-stress-calculator.html">Liq Stress</a>
+        <a href="boros-fixed-rate-calculator.html">Boros Fixed</a>
+        <a href="../guides/negative-funding-bleed.html">Guides</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Cross-Exchange Risk Model</span>
+      <h1>Cross-Venue Liquidation Stress &amp; Failsafe Calculator</h1>
+      <p class="lead">Split collateral does not pool across exchanges. When a token rallies steeply, gains on the long venue cannot rescue the losing short venue automatically. Size each leg, set an exchange-native stop, and trace your margin ratio from 0% to +200%.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" data-ls-preset="conservative">Conservative 0.5x</button>
+        <button type="button" class="btn" data-ls-preset="balanced">Balanced 0.8x</button>
+        <button type="button" class="btn" data-ls-preset="highrisk">High Risk 2.0x</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="ls-entry">Entry Price (USD)</label>
+          <input id="ls-entry" type="number" min="0.0001" step="0.05" value="2.55" />
+        </div>
+        <div class="field">
+          <label for="ls-notional">Notional per Leg (USD)</label>
+          <input id="ls-notional" type="number" min="10" step="10" value="100" />
+        </div>
+        <div class="field">
+          <label for="ls-equity">Collateral Equity per Venue (USD)</label>
+          <input id="ls-equity" type="number" min="10" step="20" value="200" />
+        </div>
+        <div class="field">
+          <label for="ls-mmr">Maintenance Margin Rate (%)</label>
+          <input id="ls-mmr" type="number" min="0.1" max="25" step="0.1" value="2.5" />
+        </div>
+      </div>
+
+      <div class="grid-3 spaced-top">
+        <div class="metric-box">
+          <div class="metric-label">Short Leg Liq Price</div>
+          <div class="metric-val warn" id="ls-short-liq">$7.46</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Pump to Short Liq</div>
+          <div class="metric-val pos" id="ls-pump-pct">+192.7%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Long Leg Liq Price</div>
+          <div class="metric-val pos" id="ls-long-liq">None (&lt; $0)</div>
+        </div>
+      </div>
+
+      <div class="grid-2 spaced-top">
+        <div class="metric-box">
+          <div class="metric-label">Recommended Failsafe Stop</div>
+          <div class="metric-val" id="ls-failsafe">$4.72</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Safe Max Notional / Leg (0.8x)</div>
+          <div class="metric-val" id="ls-max-notional">$160.00</div>
+        </div>
+      </div>
+
+      <div class="callout" id="ls-verdict">Calculating stress curve...</div>
+
+      <div class="table-wrap spaced-top">
+        <table class="stress-table">
+          <thead>
+            <tr>
+              <th>Shock</th>
+              <th class="num">Short Price</th>
+              <th class="num">Short Margin Ratio</th>
+              <th class="num">Remaining Short Equity</th>
+              <th>4-Layer Guard Action</th>
+            </tr>
+          </thead>
+          <tbody id="ls-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>4-Layer Cross-Venue Defense Stack</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Layer 1–2: Sizing &amp; Local Watchdog</h3>
+          <p class="muted-copy">Cap gross notional per leg at 0.8x of single-venue equity so even a sudden 50% wick leaves collateral intact. Poll both venues every minute and flatten both legs once price drifts 30% away from entry or funding spreads invert.</p>
+        </div>
+        <div>
+          <h3>Layer 3–4: Exchange Failsafe &amp; Manual Buffer</h3>
+          <p class="muted-copy">Always place a reduce-only conditional stop directly on the short exchange at min(1.85x entry, 72% of short liquidation price). That native stop protects equity if local API access, Wi-Fi, or monitoring processes stall.</p>
+        </div>
+      </div>
+      <div class="btn-row spaced-top">
+        <a class="btn btn-primary" href="https://apify.com/breathtaking_tourist/crypto-funding-arb-mcp" target="_blank" rel="noopener noreferrer">Run via Apify MCP Server</a>
+        <a class="btn" href="boros-fixed-rate-calculator.html">Open Boros Fixed-Rate Calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FundingEdge Tools — Independent Derivatives Carry &amp; Cost Calculators</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="../terms.html">Terms</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../refund.html">Refund Policy</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <a href="https://github.com/diyqiao/fundingedge-tools/issues" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

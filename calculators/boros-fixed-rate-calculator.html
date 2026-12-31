@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pendle Boros Fixed-Rate Funding Arb Calculator — FundingEdge Tools</title>
+  <meta name="description" content="Price 4-leg Pendle Boros fixed-rate funding arbitrage spreads net of entry and exit fee drag, margin efficiency, and maturity horizons from 7 to 90 days." />
+  <link rel="canonical" href="https://fundingedgetools.com/calculators/boros-fixed-rate-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pendle Boros Fixed-Rate Funding Arb Calculator" />
+  <meta property="og:description" content="Compare locked yield-unit funding spreads against 4-leg round-trip fees and maturity horizons." />
+  <meta property="og:url" content="https://fundingedgetools.com/calculators/boros-fixed-rate-calculator.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:image" content="https://fundingedgetools.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fundingedgetools.com/assets/og-card.png" />
+  <script>(function(){try{var t=localStorage.getItem("fundingedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Pendle Boros Fixed-Rate Funding Arb Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does 4-leg fixed-rate funding arbitrage work on Boros?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You buy implied funding (Long YU) on the cheaper venue and sell implied funding (Short YU) on the richer venue with matched maturity dates, locking in the implied APR spread while keeping delta near zero." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do short-maturity fixed-rate spreads often lose to fees?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Opening and closing four legs accumulates bps drag upfront. Over a 7-day window, 32 to 40 bps of fees annualizes to roughly 17% to 21% APR drag, wiping out narrow fixed spreads." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FE</span>FundingEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="funding-rate-carry.html">Funding Carry</a>
+        <a href="perp-vs-cfd-cost.html">Perp vs CFD</a>
+        <a href="dual-currency-yield.html">Dual Currency</a>
+        <a href="cash-and-carry-sizer.html">Basis Sizer</a>
+        <a href="liquidation-stress-calculator.html">Liq Stress</a>
+        <a class="active" href="boros-fixed-rate-calculator.html">Boros Fixed</a>
+        <a href="../guides/negative-funding-bleed.html">Guides</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Fixed-Rate Funding Tool</span>
+      <h1>Pendle Boros 4-Leg Fixed-Rate Funding Arb Calculator</h1>
+      <p class="lead">Headline implied funding spreads look large until you deduct four-leg trading fees and idle margin collateral. Check net profit at maturity, breakeven days, and how the same spread behaves from 7 to 90 days.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" data-br-preset="hl-binance">Hyperliquid vs Binance YU</button>
+        <button type="button" class="btn" data-br-preset="high-spread">High Spread Short-Term</button>
+        <button type="button" class="btn" data-br-preset="fee-trap">Fee Drag Trap</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="br-capital">Total Capital (USD)</label>
+          <input id="br-capital" type="number" min="200" step="500" value="20000" />
+        </div>
+        <div class="field">
+          <label for="br-long-apr">Long Leg Fixed / Implied APR (%)</label>
+          <input id="br-long-apr" type="number" step="0.5" value="14.5" />
+        </div>
+        <div class="field">
+          <label for="br-short-apr">Short Leg Fixed / Implied APR (%)</label>
+          <input id="br-short-apr" type="number" step="0.5" value="5.5" />
+        </div>
+        <div class="field">
+          <label for="br-days">Maturity Window (Days)</label>
+          <input id="br-days" type="number" min="1" max="365" step="1" value="30" />
+        </div>
+        <div class="field">
+          <label for="br-fees">Combined 4-Leg Entry+Exit Fees (bps)</label>
+          <input id="br-fees" type="number" min="0" step="2" value="32" />
+        </div>
+        <div class="field">
+          <label for="br-util">Margin Efficiency (%)</label>
+          <input id="br-util" type="number" min="10" max="100" step="5" value="75" />
+        </div>
+      </div>
+
+      <div class="grid-3 spaced-top">
+        <div class="metric-box">
+          <div class="metric-label">Locked Spread APR</div>
+          <div class="metric-val pos" id="br-spread-apr">+9.00%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Effective Portfolio APR</div>
+          <div class="metric-val pos" id="br-net-apr">+3.83%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Breakeven Horizon</div>
+          <div class="metric-val" id="br-be-days">13.0 days</div>
+        </div>
+      </div>
+
+      <div class="grid-3 spaced-top">
+        <div class="metric-box">
+          <div class="metric-label">Gross Fixed Carry</div>
+          <div class="metric-val pos" id="br-gross">+$110.96</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">4-Leg Fee Drag</div>
+          <div class="metric-val warn" id="br-fee-usd">$48.00</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Net Profit at Maturity</div>
+          <div class="metric-val pos" id="br-net-usd">+$62.96</div>
+        </div>
+      </div>
+
+      <div class="callout" id="br-verdict">Calculating fixed-rate carry...</div>
+
+      <h3 class="spaced-top">Projected Net P&amp;L by Maturity Horizon</h3>
+      <div class="bar-chart-diverging" id="br-chart" aria-label="Projected net profit chart across maturity horizons"></div>
+    </section>
+
+    <section class="section card">
+      <h2>Execution Caveat: Basis &amp; Liquidity</h2>
+      <p class="muted-copy">Implied APR locks floating funding differences only while both YU markets settle against matching underlying oracle rates and remain funded through maturity. Thin order books can widen actual entry slippage past the 32 bps baseline modeled above, so check live depth before staging orders.</p>
+      <div class="btn-row spaced-top">
+        <a class="btn btn-primary" href="https://github.com/diyqiao/crypto-funding-arb-mcp" target="_blank" rel="noopener noreferrer">Open-Source Boros &amp; Funding MCP</a>
+        <a class="btn" href="liquidation-stress-calculator.html">Stress-Test Dual-Leg Margin</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FundingEdge Tools — Independent Derivatives Carry &amp; Cost Calculators</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="../terms.html">Terms</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../refund.html">Refund Policy</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <a href="https://github.com/diyqiao/fundingedge-tools/issues" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

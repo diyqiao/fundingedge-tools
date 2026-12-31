@@ -11,6 +11,8 @@ Sister Suite: https://polyedgelab.com/
 - [Perp vs CFD All-In Cost Comparator](https://fundingedgetools.com/calculators/perp-vs-cfd-cost.html): Compare perpetual futures (maker/taker bps, tight spreads, periodic funding) against CFD overnight financing swaps and find the horizon crossover point.
 - [Dual-Currency & Covered Option Yield Calculator](https://fundingedgetools.com/calculators/dual-currency-yield.html): Calculate annualized premium yield, breakeven price, assignment trigger, and net payoff versus passive holding.
 - [Cash-and-Carry Basis Sizer](https://fundingedgetools.com/calculators/cash-and-carry-sizer.html): Split total capital across spot and short perp margin, compute approximate liquidation buffer, and project net APR after fees.
+- [Cross-Venue Liquidation Stress & Failsafe Calculator](https://fundingedgetools.com/calculators/liquidation-stress-calculator.html): Compute exact cross-margin short/long liquidation prices, 4-layer failsafe stop levels, and margin depletion from 0% to +200% price shocks.
+- [Pendle Boros Fixed-Rate Funding Arb Calculator](https://fundingedgetools.com/calculators/boros-fixed-rate-calculator.html): Evaluate 4-leg fixed-rate funding spreads net of entry/exit fees, margin utilization, and maturity breakeven days.
 
 ## Field Guides
 
@@ -24,8 +26,13 @@ Sister Suite: https://polyedgelab.com/
 - Delta-neutral notional (1x spot + leverage L short perp) = total_capital * L / (1 + L)
 - Approximate short perp liquidation move = (1 / L) - maintenance_margin_rate
 - Fee breakeven days = round_trip_fee_usd / abs(daily_funding_usd)
+- Cross-venue short liquidation price = (equity_per_venue + qty * entry_price) / (qty * (1 + maintenance_margin_rate))
+- Recommended exchange failsafe stop = min(entry_price * 1.85, short_liq_price * 0.72)
+- Boros 4-leg net APR = ((effective_notional * (long_apr - short_apr) * days / 365 - effective_notional * fee_bps / 10000) / total_capital) * (365 / days)
 
 ## Legal & Pro Bundle
 
 - [Pro Research Toolkit ($29)](https://fundingedgetools.com/pro-toolkit.html): Offline Python/CSV toolkit sold via Creem.io Merchant of Record (pending activation).
+- [Live Funding Arb & Risk MCP Server (Apify Store)](https://apify.com/breathtaking_tourist/crypto-funding-arb-mcp)
+- [Open-Source MCP Server (GitHub)](https://github.com/diyqiao/crypto-funding-arb-mcp)
 - [Terms](https://fundingedgetools.com/terms.html) | [Privacy](https://fundingedgetools.com/privacy.html) | [Refund Policy](https://fundingedgetools.com/refund.html)

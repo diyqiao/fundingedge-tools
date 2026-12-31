@@ -585,6 +585,196 @@
     }
   }
 
+  // Cross-Venue Liquidation Stress & Failsafe Calculator
+  function initLiquidationStress() {
+    var entryEl = document.getElementById("ls-entry");
+    if (!entryEl) return;
+    var presets = {
+      conservative: { notional: "100", equity: "200" },
+      balanced: { notional: "160", equity: "200" },
+      highrisk: { notional: "400", equity: "200" }
+    };
+
+    function update() {
+      var entry = Math.max(0.0001, num("ls-entry", 2.55));
+      var notional = Math.max(10, num("ls-notional", 100));
+      var equity = Math.max(10, num("ls-equity", 200));
+      var mmrPct = Math.max(0.1, Math.min(25, num("ls-mmr", 2.5)));
+      var mmr = mmrPct / 100;
+
+      var qty = notional / entry;
+      var effLev = notional / equity;
+      var shortLiq = (equity + qty * entry) / (qty * (1 + mmr));
+      var longLiq = (qty * entry - equity) / (qty * (1 - mmr));
+      var failsafePx = Math.min(entry * 1.85, shortLiq * 0.72);
+      var pumpPct = (shortLiq / entry - 1) * 100;
+      var safeMax = equity * 0.80;
+
+      setText("ls-short-liq", "$" + shortLiq.toFixed(2), "metric-val " + (pumpPct >= 120 ? "pos" : (pumpPct >= 50 ? "warn" : "neg")));
+      setText("ls-pump-pct", fmtSignedPct(pumpPct, 1), "metric-val " + (pumpPct >= 120 ? "pos" : (pumpPct >= 50 ? "warn" : "neg")));
+      setText("ls-long-liq", longLiq > 0 ? "$" + longLiq.toFixed(2) : "None (< $0)", "metric-val " + (longLiq > 0 ? "warn" : "pos"));
+      setText("ls-failsafe", "$" + failsafePx.toFixed(2));
+      setText("ls-max-notional", fmtUsd(safeMax));
+
+      var box = document.getElementById("ls-verdict");
+      if (box) {
+        if (effLev > 1.2) {
+          box.className = "callout callout-risk";
+          box.textContent = "HIGH LIQUIDATION RISK: " + effLev.toFixed(2) + "x single-venue leverage leaves only +" + pumpPct.toFixed(1) + "% room to short liquidation. Trim below " + fmtUsd(safeMax) + "/leg.";
+        } else if (effLev > 0.8) {
+          box.className = "callout callout-warn";
+          box.textContent = "ELEVATED LEVERAGE: " + effLev.toFixed(2) + "x per venue exceeds the 0.80x target cap. Keep reduce-only stop armed at $" + failsafePx.toFixed(2) + ".";
+        } else {
+          box.className = "callout callout-ok";
+          box.textContent = "WITHIN SAFETY BAND: " + effLev.toFixed(2) + "x per venue absorbs a +" + pumpPct.toFixed(1) + "% rally before liquidation. Place exchange failsafe stop at $" + failsafePx.toFixed(2) + ".";
+        }
+      }
+
+      var tbody = document.getElementById("ls-table-body");
+      if (tbody) {
+        var shocks = [0, 30, 60, 85, 120, 160, 200];
+        tbody.innerHTML = shocks.map(function (pct) {
+          var px = entry * (1 + pct / 100);
+          var sEq = equity + qty * (entry - px);
+          var posVal = qty * px;
+          var ratioPct = posVal > 0 ? (sEq / posVal) * 100 : 0;
+          var action = "HOLD";
+          var badgeCls = "badge badge-ok";
+          if (px >= shortLiq || sEq <= 0) {
+            action = "LIQUIDATION_BREACH";
+            badgeCls = "badge badge-risk";
+          } else if (px >= failsafePx) {
+            action = "EXCHANGE_FAILSAFE_STOP";
+            badgeCls = "badge badge-warn";
+          } else if (pct >= 30) {
+            action = "LOCAL_GUARD_EXIT";
+            badgeCls = "badge badge-info";
+          }
+          return (
+            "<tr>" +
+            "<td data-label=\"Shock\">" + (pct === 0 ? "0%" : "+" + pct + "%") + "</td>" +
+            "<td class=\"num\" data-label=\"Short Price\">$" + px.toFixed(2) + "</td>" +
+            "<td class=\"num\" data-label=\"Margin Ratio\">" + ratioPct.toFixed(1) + "%</td>" +
+            "<td class=\"num\" data-label=\"Short Equity\">" + fmtUsd(sEq) + "</td>" +
+            "<td data-label=\"Guard Action\"><span class=\"" + badgeCls + "\">" + action + "</span></td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+    }
+
+    document.querySelectorAll("[data-ls-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var p = presets[btn.getAttribute("data-ls-preset")];
+        if (!p) return;
+        document.getElementById("ls-notional").value = p.notional;
+        document.getElementById("ls-equity").value = p.equity;
+        update();
+      });
+    });
+    ["ls-entry", "ls-notional", "ls-equity", "ls-mmr"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", update);
+    });
+    update();
+  }
+
+  // Pendle Boros 4-Leg Fixed-Rate Funding Arb Calculator
+  function initBorosFixedRate() {
+    var capEl = document.getElementById("br-capital");
+    if (!capEl) return;
+    var presets = {
+      "hl-binance": { longApr: "14.5", shortApr: "5.5", days: "30", fees: "32", util: "75" },
+      "high-spread": { longApr: "28.0", shortApr: "6.0", days: "14", fees: "36", util: "75" },
+      "fee-trap": { longApr: "6.2", shortApr: "5.0", days: "7", fees: "40", util: "75" }
+    };
+
+    function update() {
+      var totalCap = Math.max(200, num("br-capital", 20000));
+      var longApr = num("br-long-apr", 14.5);
+      var shortApr = num("br-short-apr", 5.5);
+      var days = Math.max(1, num("br-days", 30));
+      var feeBps = Math.max(0, num("br-fees", 32));
+      var utilPct = Math.max(10, Math.min(100, num("br-util", 75)));
+
+      var effNotional = totalCap * (utilPct / 100);
+      var spreadApr = longApr - shortApr;
+      var grossUsd = effNotional * (spreadApr / 100) * (days / 365);
+      var feeUsd = effNotional * (feeBps / 10000);
+      var netUsd = grossUsd - feeUsd;
+      var netApr = (netUsd / totalCap) * (365 / days) * 100;
+      var dailyGross = effNotional * (spreadApr / 100) / 365;
+      var beDays = dailyGross > 0 ? (feeUsd / dailyGross) : Infinity;
+
+      setText("br-spread-apr", fmtSignedPct(spreadApr, 2), "metric-val " + (spreadApr >= 0 ? "pos" : "neg"));
+      setText("br-net-apr", fmtSignedPct(netApr, 2), "metric-val " + (netApr >= 0 ? "pos" : "neg"));
+      setText("br-be-days", Number.isFinite(beDays) ? beDays.toFixed(1) + " days" : "Never");
+      setText("br-gross", fmtSignedUsd(grossUsd), "metric-val " + (grossUsd >= 0 ? "pos" : "neg"));
+      setText("br-fee-usd", fmtUsd(feeUsd));
+      setText("br-net-usd", fmtSignedUsd(netUsd), "metric-val " + (netUsd >= 0 ? "pos" : "neg"));
+
+      var box = document.getElementById("br-verdict");
+      if (box) {
+        if (spreadApr <= 0) {
+          box.className = "callout callout-risk";
+          box.textContent = "INVERTED SPREAD: The long leg pays less fixed APR than the short leg before deducting " + fmtUsd(feeUsd) + " in 4-leg fees.";
+        } else if (netUsd <= 0) {
+          box.className = "callout callout-risk";
+          box.textContent = "FEE DRAG TRAP: 4-leg fees of " + fmtUsd(feeUsd) + " exceed gross fixed carry over " + days + " days (breakeven: " + beDays.toFixed(1) + " days).";
+        } else {
+          box.className = "callout callout-ok";
+          box.textContent = "NET POSITIVE FIXED SPREAD: Clears " + fmtUsd(feeUsd) + " fees in " + beDays.toFixed(1) + " days and earns " + fmtSignedUsd(netUsd) + " net at " + days + "d maturity.";
+        }
+      }
+
+      var chart = document.getElementById("br-chart");
+      if (chart) {
+        var horizons = [7, 14, 30, 60, 90];
+        var vals = horizons.map(function (d) { return effNotional * (spreadApr / 100) * (d / 365) - feeUsd; });
+        var maxAbs = Math.max(10, Math.max.apply(null, vals.map(Math.abs)));
+        chart.innerHTML = horizons.map(function (d, i) {
+          var v = vals[i];
+          var h = Math.max(3, Math.round((Math.abs(v) / maxAbs) * 52));
+          var valTxt = fmtSignedUsd(v);
+          var posHalf = v >= 0
+            ? '<span class="dbar-val pos">' + valTxt + '</span><div class="dbar-bar pos" style="height:' + h + 'px"></div>'
+            : '';
+          var negHalf = v < 0
+            ? '<div class="dbar-bar neg" style="height:' + h + 'px"></div><span class="dbar-val neg">' + valTxt + '</span>'
+            : '';
+          return (
+            '<div class="dbar-col">' +
+            '<div class="dbar-track">' +
+            '<div class="dbar-half-pos">' + posHalf + '</div>' +
+            '<div class="dbar-zero"></div>' +
+            '<div class="dbar-half-neg">' + negHalf + '</div>' +
+            '</div>' +
+            '<span class="dbar-lbl">' + d + 'd</span>' +
+            '</div>'
+          );
+        }).join("");
+      }
+    }
+
+    document.querySelectorAll("[data-br-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var p = presets[btn.getAttribute("data-br-preset")];
+        if (!p) return;
+        document.getElementById("br-long-apr").value = p.longApr;
+        document.getElementById("br-short-apr").value = p.shortApr;
+        document.getElementById("br-days").value = p.days;
+        document.getElementById("br-fees").value = p.fees;
+        document.getElementById("br-util").value = p.util;
+        update();
+      });
+    });
+    ["br-capital", "br-long-apr", "br-short-apr", "br-days", "br-fees", "br-util"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", update);
+    });
+    update();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     initQuickCarry();
@@ -592,6 +782,8 @@
     initPerpCfd();
     initDualCurrency();
     initBasisSizer();
+    initLiquidationStress();
+    initBorosFixedRate();
     initMonetization();
   });
 })();

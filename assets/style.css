@@ -668,12 +668,157 @@ code {
   margin: 0 0 12px;
 }
 
+.bar-chart-diverging {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 184px;
+  padding: 10px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  margin-top: 12px;
+}
+
+.dbar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.dbar-track {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dbar-zero {
+  width: 100%;
+  height: 1px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.dbar-half-pos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.dbar-half-neg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+}
+
+.dbar-bar {
+  width: 100%;
+  max-width: 40px;
+  min-height: 2px;
+  transition: height 140ms ease;
+}
+
+.dbar-bar.pos {
+  background: var(--pos);
+  border-radius: 4px 4px 0 0;
+}
+
+.dbar-bar.neg {
+  background: var(--danger);
+  border-radius: 0 0 4px 4px;
+}
+
+.dbar-val {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dbar-val.pos {
+  color: var(--pos);
+}
+
+.dbar-val.neg {
+  color: var(--danger);
+}
+
+.dbar-lbl {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
 @media (max-width: 820px) {
   .grid-2,
   .grid-3,
   .grid-4,
   .field-grid {
     grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+
+  .theme-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .stress-table thead {
+    display: none;
+  }
+
+  .stress-table,
+  .stress-table tbody,
+  .stress-table tr,
+  .stress-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .stress-table tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    background: var(--bg-subtle);
+  }
+
+  .stress-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: none;
+    text-align: right;
+    font-size: 13px;
+  }
+
+  .stress-table td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    text-align: left;
   }
 
   h1 {
