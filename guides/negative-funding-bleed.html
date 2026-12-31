@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Managing Negative Funding Bleed on Perps — FundingEdge Tools</title>
+  <meta name="description" content="Field guide explaining how dynamic 4-hour and 1-hour negative funding resets silently erode hedged altcoin positions, plus simple exit threshold formulas." />
+  <link rel="canonical" href="https://diyqiao.github.io/fundingedge-tools/guides/negative-funding-bleed.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Managing Negative Funding Bleed on Perpetual Futures" />
+  <meta property="og:description" content="Why short hedges bleed cash rapidly when exchange intervals shorten from 8h to 4h or 1h." />
+  <meta property="og:url" content="https://diyqiao.github.io/fundingedge-tools/guides/negative-funding-bleed.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:image" content="https://diyqiao.github.io/fundingedge-tools/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://diyqiao.github.io/fundingedge-tools/assets/og-card.png" />
+  <script>(function(){try{var t=localStorage.getItem("fundingedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Managing Negative Funding Bleed on Perpetual Futures",
+    "url": "https://diyqiao.github.io/fundingedge-tools/guides/negative-funding-bleed.html",
+    "description": "How dynamic settlement intervals multiply negative funding losses and practical thresholds to close or migrate hedges."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FE</span>FundingEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../calculators/funding-rate-carry.html">Funding Carry</a>
+        <a href="../calculators/perp-vs-cfd-cost.html">Perp vs CFD</a>
+        <a href="../calculators/dual-currency-yield.html">Dual Currency</a>
+        <a href="../calculators/cash-and-carry-sizer.html">Basis Sizer</a>
+        <a class="active" href="negative-funding-bleed.html">Guides</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <span class="eyebrow">Field Guide</span>
+      <h1>Managing Negative Funding Bleed on Altcoin Perpetuals</h1>
+      <p class="lead">Many traders watch only price P&amp;L and overlook cumulative funding debits. When small-cap perpetuals crowd on the short side, negative funding compounds sharply as venues compress reset windows.</p>
+
+      <h2>1. The Hidden Interval Multiplier</h2>
+      <p>A printed funding rate of <code class="inline-code">-0.08%</code> looks manageable if you assume an 8-hour reset (<code class="inline-code">-0.24% / day</code>, or <code class="inline-code">-87.6% APR</code>). However, major venues automatically shorten settlement intervals to 4 hours or 1 hour during persistent dislocations:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rate per Reset</th>
+              <th class="num">8h Interval / Day</th>
+              <th class="num">4h Interval / Day</th>
+              <th class="num">1h Interval / Day</th>
+              <th class="num">Worst-Case APR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>-0.02%</td><td class="num">-0.06%</td><td class="num">-0.12%</td><td class="num">-0.48%</td><td class="num">-175.2%</td></tr>
+            <tr><td>-0.05%</td><td class="num">-0.15%</td><td class="num">-0.30%</td><td class="num">-1.20%</td><td class="num">-438.0%</td></tr>
+            <tr><td>-0.08%</td><td class="num">-0.24%</td><td class="num">-0.48%</td><td class="num">-1.92%</td><td class="num">-700.8%</td></tr>
+            <tr><td>-0.15%</td><td class="num">-0.45%</td><td class="num">-0.90%</td><td class="num">-3.60%</td><td class="num">-1,314.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="spaced-top">2. Exit vs Hold Decision Rule</h2>
+      <p>If closing and reopening later costs <code class="inline-code">round_trip_fee_bps</code>, exit immediately whenever the expected remaining negative funding duration satisfies:</p>
+      <pre><code>expected_bleed_days * abs(daily_funding_pct) &gt; round_trip_fee_pct + expected_reentry_slippage_pct</code></pre>
+      <p>On a typical 10 bps round-trip fee, a single day at <code class="inline-code">-0.30%</code> funding wipes out three full round-trips of transaction cost.</p>
+
+      <h2>3. Three Practical Mitigations</h2>
+      <ul>
+        <li><strong>Track interval changes in code:</strong> Never hardcode 8 hours in backtests or live carry dashboards; poll the venue fundingInfo endpoint every hour.</li>
+        <li><strong>Compare spot selling vs short perps:</strong> When hedging spot inventory you already own, outright spot liquidation eliminates negative carry completely during crowded short squeezes.</li>
+        <li><strong>Check cross-venue rates and CFDs:</strong> Use our <a href="../calculators/funding-rate-carry.html">Funding Carry Calculator</a> and <a href="../calculators/perp-vs-cfd-cost.html">Perp vs CFD Comparator</a> before leaving any hedge open past 48 hours.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FundingEdge Tools — Independent Derivatives Carry &amp; Cost Calculators</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="../terms.html">Terms</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../refund.html">Refund Policy</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <a href="https://github.com/diyqiao/fundingedge-tools/issues" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FundingEdge Tools — Crypto Perp Funding, CFD &amp; Basis Calculators</title>
+  <meta name="description" content="Free quantitative calculators for perpetual funding APR, negative funding bleed, Perp vs CFD execution costs, dual-currency yields, and delta-neutral basis sizing." />
+  <link rel="canonical" href="https://diyqiao.github.io/fundingedge-tools/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FundingEdge Tools — Perp Funding &amp; Basis Calculators" />
+  <meta property="og:description" content="Model perpetual funding carry, Perp vs CFD overnight swaps, dual-currency option yields, and delta-neutral liquidation buffers." />
+  <meta property="og:url" content="https://diyqiao.github.io/fundingedge-tools/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:image" content="https://diyqiao.github.io/fundingedge-tools/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://diyqiao.github.io/fundingedge-tools/assets/og-card.png" />
+  <script>(function(){try{var t=localStorage.getItem("fundingedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "FundingEdge Tools",
+        "url": "https://diyqiao.github.io/fundingedge-tools/",
+        "description": "Quantitative calculators for crypto perpetual funding rates, Perp vs CFD costs, dual-currency yields, and basis sizing."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "FundingEdge Carry Estimator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is perpetual funding APR calculated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Funding APR equals the signed per-interval funding rate multiplied by (24 / interval hours) multiplied by 365." }
+          },
+          {
+            "@type": "Question",
+            "name": "When is a CFD cheaper than a crypto perpetual?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A CFD can cost less when extreme perpetual funding exceeds wider dealer bid-ask spreads plus overnight swap charges over your planned holding window." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">FE</span>FundingEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="calculators/funding-rate-carry.html">Funding Carry</a>
+        <a href="calculators/perp-vs-cfd-cost.html">Perp vs CFD</a>
+        <a href="calculators/dual-currency-yield.html">Dual Currency</a>
+        <a href="calculators/cash-and-carry-sizer.html">Basis Sizer</a>
+        <a href="guides/negative-funding-bleed.html">Guides</a>
+        <a href="pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Derivatives &amp; Carry Research Suite</span>
+      <h1>Price Funding Drag, Basis Yield &amp; Execution Costs Before Entry</h1>
+      <p class="lead">Browser-side calculators built around real perpetual funding intervals (8h, 4h, 1h), dealer CFD swap comparisons, dual-currency option assignment math, and delta-neutral margin buffers. No sign-ups, no tracking cookies, instant results.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="calculators/funding-rate-carry.html">Open Funding Calculator</a>
+        <a class="btn" href="calculators/perp-vs-cfd-cost.html">Compare Perp vs CFD</a>
+        <a class="btn" href="pro-toolkit.html">Explore Pro Toolkit</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="quick-carry-heading">
+      <h2 id="quick-carry-heading">Quick Perpetual Funding APR &amp; Cashflow Preview</h2>
+      <div class="grid-2">
+        <div class="field-grid">
+          <div class="field">
+            <label for="qc-rate">Funding Rate per Interval (%)</label>
+            <input id="qc-rate" type="number" step="0.005" value="0.010" />
+          </div>
+          <div class="field">
+            <label for="qc-interval">Settlement Interval</label>
+            <select id="qc-interval">
+              <option value="8" selected>Every 8 hours (3x / day)</option>
+              <option value="4">Every 4 hours (6x / day)</option>
+              <option value="1">Every 1 hour (24x / day)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qc-notional">Position Notional (USD)</label>
+            <input id="qc-notional" type="number" min="100" step="500" value="10000" />
+          </div>
+          <div class="field">
+            <label for="qc-days">Holding Window (Days)</label>
+            <input id="qc-days" type="number" min="1" step="1" value="30" />
+          </div>
+          <div class="field">
+            <label for="qc-side">Position Side</label>
+            <select id="qc-side">
+              <option value="short" selected>Short Perp (collects positive funding)</option>
+              <option value="long">Long Perp (pays positive funding)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="metric-box">
+            <div class="metric-label">Annualized APR</div>
+            <div class="metric-val pos" id="qc-apr">+10.95%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Compounded APY</div>
+            <div class="metric-val pos" id="qc-apy">+11.57%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Window Cashflow</div>
+            <div class="metric-val pos" id="qc-cash">+$90.00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Core Quantitative Calculators</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-ok">Free</span>
+          <h3 class="spaced-top-sm">Funding Rate Carry &amp; Bleed Calculator</h3>
+          <p class="muted-copy">Switch between 8h, 4h, and 1h resets, include round-trip fees, and plot net cashflow across 1d to 90d horizons to spot negative carry early.</p>
+          <a class="btn" href="calculators/funding-rate-carry.html">Launch Funding Calculator</a>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok">Free</span>
+          <h3 class="spaced-top-sm">Perp vs CFD Execution Cost Comparator</h3>
+          <p class="muted-copy">Weigh perpetual taker bps and volatile funding against wider CFD spreads and fixed overnight swaps to find your exact holding-time crossover.</p>
+          <a class="btn" href="calculators/perp-vs-cfd-cost.html">Launch Venue Comparator</a>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok">Free</span>
+          <h3 class="spaced-top-sm">Dual-Currency &amp; Covered Option Yield</h3>
+          <p class="muted-copy">Stress-test structured buy-low and sell-high yields against spot settlement prices to see when assignment drag erases option premium.</p>
+          <a class="btn" href="calculators/dual-currency-yield.html">Launch Yield Calculator</a>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok">Free</span>
+          <h3 class="spaced-top-sm">Cash-and-Carry Basis Sizer</h3>
+          <p class="muted-copy">Allocate total equity between spot inventory and leveraged short-perp margin, check approximate liquidation distance, and project net APR.</p>
+          <a class="btn" href="calculators/cash-and-carry-sizer.html">Launch Basis Sizer</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Field Guides, Sister Suite &amp; Pro Toolkit</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Research Notes</h3>
+          <p class="muted-copy">Concise breakdowns of altcoin negative funding traps, shorter settlement intervals, and fee crossover mechanics across centralized perpetuals and dealer CFDs.</p>
+          <div class="btn-row">
+            <a class="btn" href="guides/negative-funding-bleed.html">Negative Funding Guide</a>
+            <a class="btn" href="guides/perp-vs-cfd-execution.html">Perp vs CFD Guide</a>
+            <a class="btn" href="https://diyqiao.github.io/polyedge-tools/">PolyEdge Tools</a>
+          </div>
+        </div>
+        <div>
+          <h3>Pro Research Toolkit ($29 One-Time)</h3>
+          <p class="muted-copy">Offline Python scripts and CSV templates for funding APR normalization, Perp vs CFD breakeven tables, dual-currency payoff sweeps, and basis liquidation monitoring.</p>
+          <a class="btn btn-primary" href="pro-toolkit.html">View Toolkit &amp; Checkout Status</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Recommended Infrastructure &amp; Partners</h2>
+      <div class="grid-3" id="affiliate-grid"></div>
+    </section>
+
+    <section class="section card">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>How is perpetual funding APR calculated across different reset schedules?</summary>
+        <p>Divide 24 by the settlement interval in hours to get daily payments (3 for 8h, 6 for 4h, 24 for 1h). Multiply the signed funding rate by daily payments and 365 to compare contracts on a common annual basis.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why can a hedged spot-plus-perp position still lose money?</summary>
+        <p>Negative funding flips cashflow against short hedges, round-trip fees require several days of positive carry to recover, and sudden spot rallies can liquidate an under-margined short perp leg before basis converges.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is any calculator output financial advice?</summary>
+        <p>No. FundingEdge Tools provides deterministic math models strictly for research and risk sizing. Live venues apply dynamic maintenance margins, ADL rules, and fluctuating funding caps.</p>
+      </details>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <h3 id="modal-title">Pending Activation</h3>
+      <p id="modal-body" class="muted-copy"></p>
+      <div class="btn-row spaced-top">
+        <button type="button" class="btn btn-primary" id="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FundingEdge Tools — Independent Derivatives Carry &amp; Cost Calculators</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="pro-toolkit.html">Pro Toolkit</a>
+        <a href="https://diyqiao.github.io/polyedge-tools/">PolyEdge Tools</a>
+        <a href="https://github.com/diyqiao/fundingedge-tools/issues" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="assets/monetization.config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

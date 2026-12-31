@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cash-and-Carry Basis Sizer — FundingEdge Tools</title>
+  <meta name="description" content="Size a delta-neutral long spot plus short perpetual trade, balance margin leverage against liquidation distance, and calculate net APR after execution fees." />
+  <link rel="canonical" href="https://diyqiao.github.io/fundingedge-tools/calculators/cash-and-carry-sizer.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cash-and-Carry Basis Sizer" />
+  <meta property="og:description" content="Split capital between spot and short perp margin with approximate liquidation buffers." />
+  <meta property="og:url" content="https://diyqiao.github.io/fundingedge-tools/calculators/cash-and-carry-sizer.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:image" content="https://diyqiao.github.io/fundingedge-tools/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://diyqiao.github.io/fundingedge-tools/assets/og-card.png" />
+  <script>(function(){try{var t=localStorage.getItem("fundingedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FE</span>FundingEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="funding-rate-carry.html">Funding Carry</a>
+        <a href="perp-vs-cfd-cost.html">Perp vs CFD</a>
+        <a href="dual-currency-yield.html">Dual Currency</a>
+        <a class="active" href="cash-and-carry-sizer.html">Basis Sizer</a>
+        <a href="../guides/negative-funding-bleed.html">Guides</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Delta-Neutral Sizing Tool</span>
+      <h1>Spot + Short Perp Basis Capital &amp; Margin Sizer</h1>
+      <p class="lead">Because margin sitting on the derivatives leg reduces capital efficiency, headline funding APR always overstates portfolio return. Allocate both legs cleanly and check your upward spike liquidation buffer.</p>
+    </section>
+
+    <section class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="bs-capital">Total Portfolio Capital (USD)</label>
+          <input id="bs-capital" type="number" min="200" step="500" value="20000" />
+        </div>
+        <div class="field">
+          <label for="bs-lev">Short Perp Margin Leverage (x)</label>
+          <input id="bs-lev" type="number" min="1" max="20" step="0.5" value="3" />
+        </div>
+        <div class="field">
+          <label for="bs-fund">Avg 8h Funding Rate (%)</label>
+          <input id="bs-fund" type="number" step="0.002" value="0.015" />
+        </div>
+        <div class="field">
+          <label for="bs-basis">Entry Basis Convergence (bps)</label>
+          <input id="bs-basis" type="number" step="5" value="35" />
+        </div>
+        <div class="field">
+          <label for="bs-fees">Combined Round-Trip Fees (bps)</label>
+          <input id="bs-fees" type="number" min="0" step="1" value="16" />
+        </div>
+        <div class="field">
+          <label for="bs-days">Holding Window (Days)</label>
+          <input id="bs-days" type="number" min="1" step="1" value="30" />
+        </div>
+        <div class="field">
+          <label for="bs-mmr">Maintenance Margin Rate (%)</label>
+          <input id="bs-mmr" type="number" min="0.5" step="0.5" value="1.0" />
+        </div>
+      </div>
+
+      <div class="grid-3 spaced-top">
+        <div class="metric-box">
+          <div class="metric-label">Spot / Short Notional</div>
+          <div class="metric-val" id="bs-notional">$15,000.00</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Perp Margin Reserve</div>
+          <div class="metric-val" id="bs-margin">$5,000.00</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Approx Liq Buffer</div>
+          <div class="metric-val pos" id="bs-liq">32.3%</div>
+        </div>
+      </div>
+
+      <div class="grid-2 spaced-top">
+        <div class="metric-box">
+          <div class="metric-label">Projected Net P&amp;L</div>
+          <div class="metric-val pos" id="bs-net">+$231.00</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Net Portfolio APR</div>
+          <div class="metric-val pos" id="bs-apr">+14.05%</div>
+        </div>
+      </div>
+
+      <div class="callout" id="bs-verdict">Calculating...</div>
+    </section>
+
+    <section class="section card">
+      <h2>Unified Margin Caveat</h2>
+      <p class="muted-copy">Separate spot and derivatives wallets do not automatically net P&amp;L. During a vertical rally, your spot gain cannot save an isolated short perp margin wallet without manual rebalance or unified portfolio margin enabled. Leave extra stablecoin headroom above maintenance thresholds.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FundingEdge Tools — Independent Derivatives Carry &amp; Cost Calculators</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="../terms.html">Terms</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../refund.html">Refund Policy</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <a href="https://github.com/diyqiao/fundingedge-tools/issues" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dual-Currency &amp; Covered Option Yield Calculator — FundingEdge Tools</title>
+  <meta name="description" content="Calculate dual-currency buy-low and sell-high option yield, breakeven settlement price, assignment trigger, and net payoff versus passive spot holding." />
+  <link rel="canonical" href="https://diyqiao.github.io/fundingedge-tools/calculators/dual-currency-yield.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dual-Currency &amp; Covered Option Yield Calculator" />
+  <meta property="og:description" content="Stress-test headline APR yields against spot assignment risk at expiry." />
+  <meta property="og:url" content="https://diyqiao.github.io/fundingedge-tools/calculators/dual-currency-yield.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:image" content="https://diyqiao.github.io/fundingedge-tools/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://diyqiao.github.io/fundingedge-tools/assets/og-card.png" />
+  <script>(function(){try{var t=localStorage.getItem("fundingedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FE</span>FundingEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="funding-rate-carry.html">Funding Carry</a>
+        <a href="perp-vs-cfd-cost.html">Perp vs CFD</a>
+        <a class="active" href="dual-currency-yield.html">Dual Currency</a>
+        <a href="cash-and-carry-sizer.html">Basis Sizer</a>
+        <a href="../guides/negative-funding-bleed.html">Guides</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Structured Yield Analyzer</span>
+      <h1>Dual-Currency Investment &amp; Option Assignment Payoff</h1>
+      <p class="lead">Headline APRs on dual-currency products represent short-put or covered-call option premiums. Model settlement prices below or above your strike to inspect true USD P&amp;L and opportunity cost.</p>
+    </section>
+
+    <section class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="dc-mode">Strategy Type</label>
+          <select id="dc-mode">
+            <option value="buy-low" selected>Buy Low (Short Put — deposit USD/USDC)</option>
+            <option value="sell-high">Sell High (Covered Call — deposit asset)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dc-capital">Deposit Value (USD)</label>
+          <input id="dc-capital" type="number" min="100" step="500" value="10000" />
+        </div>
+        <div class="field">
+          <label for="dc-spot">Current Spot Price (USD)</label>
+          <input id="dc-spot" type="number" min="0.01" step="100" value="85000" />
+        </div>
+        <div class="field">
+          <label for="dc-strike">Target Strike Price (USD)</label>
+          <input id="dc-strike" type="number" min="0.01" step="100" value="90000" />
+        </div>
+        <div class="field">
+          <label for="dc-days">Term Length (Days)</label>
+          <input id="dc-days" type="number" min="1" step="1" value="14" />
+        </div>
+        <div class="field">
+          <label for="dc-apr">Quoted Annualized Yield (APR %)</label>
+          <input id="dc-apr" type="number" min="0" step="0.5" value="28" />
+        </div>
+        <div class="field">
+          <label for="dc-settle">Scenario Settlement Price (USD)</label>
+          <input id="dc-settle" type="number" min="0.01" step="100" value="82000" />
+        </div>
+      </div>
+
+      <div class="grid-3 spaced-top">
+        <div class="metric-box">
+          <div class="metric-label">Term Premium</div>
+          <div class="metric-val pos" id="dc-premium">$107.40</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Effective Breakeven</div>
+          <div class="metric-val" id="dc-breakeven">$89,033.42</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Strike Distance</div>
+          <div class="metric-val" id="dc-otm">-5.88%</div>
+        </div>
+      </div>
+
+      <div class="grid-3 spaced-top">
+        <div class="metric-box">
+          <div class="metric-label">Expiry Status</div>
+          <div class="metric-val warn" id="dc-assigned">ASSIGNED</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Net USD P&amp;L</div>
+          <div class="metric-val" id="dc-pnl">$0.00</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">vs Passive Hold</div>
+          <div class="metric-val" id="dc-vs-hold">$0.00</div>
+        </div>
+      </div>
+
+      <div class="callout" id="dc-verdict">Calculating...</div>
+    </section>
+
+    <section class="section card">
+      <h2>Practical Risk Check</h2>
+      <p class="muted-copy">High annualized APRs typically cluster around volatile assets and narrow strike distances. A single sharp drawdown can erase months of short-option premium. Compare your option premium against simple T-bill or delta-neutral carry using our <a href="cash-and-carry-sizer.html">Basis Sizer</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FundingEdge Tools — Independent Derivatives Carry &amp; Cost Calculators</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="../terms.html">Terms</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../refund.html">Refund Policy</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <a href="https://github.com/diyqiao/fundingedge-tools/issues" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
