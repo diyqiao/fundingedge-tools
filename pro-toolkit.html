@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://fundingedgetools.com/assets/og-card.png" />
   <script>(function(){try{var t=localStorage.getItem("fundingedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=20270102" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,7 +26,7 @@
     "description": "v2.0 Empirical Dataset Edition: offline Python stdlib toolkit plus 120-day x 30-coin x 248-pair cross-exchange funding/basis panel CSV, 69,120-combo safe-scale fee regime summary, and LOCO concentration study.",
     "offers": {
       "@type": "Offer",
-      "price": "29",
+      "price": "5.99",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock"
     }
@@ -52,16 +52,19 @@
 
   <main class="container">
     <section class="hero">
-      <span class="eyebrow">Empirical Dataset Edition · Instant Checkout</span>
-      <h1>FundingEdge Pro Research Toolkit ($29)</h1>
-      <p class="lead">Offline Python stdlib toolkit now paired with sanitized empirical cross-exchange datasets: a 120-day, 30-coin, 248-pair 4h funding/basis panel plus a 69,120-combo safe-scale and leave-one-coin-out concentration study — zero broker hooks, zero auto-execution risk.</p>
-      <div class="callout callout-ok">Checkout status: global card, Apple Pay, and PayPal checkout is live via Gumroad with instant ZIP delivery. Instant USDC checkout on Polygon PoS and Solana SPL is also live with on-chain verification. Backup Dodo Payments and Creem.io rails remain pending verification.</div>
+      <span class="eyebrow">Python 3.10+ · CSV files</span>
+      <h1>FundingEdge Pro Research Toolkit ($5.99)</h1>
+      <p class="lead">How far apart were two exchange prices? In the first AAVE snapshot, Bitget closed at $182.31 and Bybit at $182.34. Divide the $0.03 gap by $182.31 and multiply by 10,000 to get 1.65 basis points.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#buy-toolkit">Get the toolkit ($5.99)</a>
+        <a class="btn" href="assets/fundingedge-sample.csv" download>Download 5 sample rows (CSV)</a>
+      </div>
     </section>
 
     <section class="grid-2">
       <article class="card">
-        <span class="badge badge-ok">Included Files</span>
-        <h2 class="spaced-top-sm">Included Deliverables</h2>
+        <span class="badge badge-ok">Version 2.0</span>
+        <h2 class="spaced-top-sm">Inside the download</h2>
         <ul>
           <li>Funding APR/APY normalizer (8h/4h/1h), Perp vs CFD crossover, dual-currency payoff, and delta-neutral basis sizer CLI.</li>
           <li><strong>120-day panel CSV:</strong> 30 coins and 248 cross-exchange venue pairs (4h funding, prices, and basis bps).</li>
@@ -73,27 +76,32 @@
 
       <article class="card">
         <span class="badge badge-ok">Instant Delivery</span>
-        <h2 class="spaced-top-sm">One-Time $29 Checkout Options</h2>
-        <p class="muted-copy">Pay with Card, Apple Pay, or PayPal via Gumroad, or verify native USDC directly on-chain for immediate signed ZIP links. Managed via <code class="inline-code">assets/monetization.config.js</code>.</p>
+        <h2 id="buy-toolkit">Pay $5.99 once</h2>
+        <p class="muted-copy">Download the ZIP after payment. Choose Gumroad or pay with USDC on Polygon or Solana.</p>
         <div class="btn-row spaced-top" style="flex-direction:column;align-items:stretch">
-          <button type="button" class="btn btn-primary" data-checkout="gumroadPro">Card / PayPal / Apple Pay — Gumroad ($29)</button>
-          <button type="button" class="btn btn-primary" data-checkout="usdcPolygon">Instant USDC — Polygon PoS ($29)</button>
-          <button type="button" class="btn btn-primary" data-checkout="usdcSolana">Instant USDC — Solana SPL ($29)</button>
-          <button type="button" class="btn" data-checkout="dodoPro">Backup Card Rail — Dodo Payments ($29, Pending)</button>
-          <button type="button" class="btn" data-checkout="creemPro">Creem.io MoR Checkout ($29, Pending)</button>
+          <button type="button" class="btn btn-primary" data-checkout="gumroadPro">Card / PayPal / Apple Pay — Gumroad ($5.99)</button>
+          <button type="button" class="btn btn-primary" data-checkout="usdcPolygon">Instant USDC — Polygon PoS ($5.99)</button>
+          <button type="button" class="btn btn-primary" data-checkout="usdcSolana">Instant USDC — Solana SPL ($5.99)</button>
         </div>
-        <p class="muted-copy spaced-top">Gumroad delivers the v2.0 Empirical Dataset Edition ZIP immediately on checkout. Crypto rails accept native Polygon USDC or Solana SPL USDC ($28.50 minimum). Backup Dodo Payments and Creem.io rails are pending review.</p>
+        <details class="checkout-other">
+          <summary>Other payment methods (pending)</summary>
+          <div class="btn-row">
+            <button type="button" class="btn" data-checkout="dodoPro">Dodo Payments (pending)</button>
+            <button type="button" class="btn" data-checkout="creemPro">Creem (pending)</button>
+          </div>
+        </details>
+        <p class="muted-copy spaced-top">For USDC, send $5.99 on your chosen network. Paste the transaction ID to get your download link.</p>
       </article>
     </section>
 
     <section class="section card" aria-labelledby="bundle-heading">
-      <span class="badge badge-ok">Save $9</span>
-      <h2 id="bundle-heading" class="spaced-top-sm">Cross-Pack Quant Research Bundle ($49)</h2>
-      <p class="muted-copy">Includes both <strong>FundingEdge Pro v2.0</strong> (120d x 30-coin x 248-pair cross-exchange funding panel + 69,120-combo safe-scale &amp; LOCO study) and <a href="https://polyedgelab.com/pro-toolkit.html">PolyEdge Pro v2.0</a> (7,009-market calibration + 2,374-market sports + 288 Kelly grid) — $49 instead of $58 separately.</p>
+      <span class="badge badge-ok">Save $1.08</span>
+      <h2 id="bundle-heading" class="spaced-top-sm">Both research toolkits ($9.90)</h2>
+      <p class="muted-copy">Includes both <strong>FundingEdge Pro v2.0</strong> (120d x 30-coin x 248-pair cross-exchange funding panel + 69,120-combo safe-scale &amp; LOCO study) and <a href="https://polyedgelab.com/pro-toolkit.html">PolyEdge Pro v2.0</a> (7,009-market calibration + 2,374-market sports + 288 Kelly grid). The two kits cost $10.98 separately.</p>
       <div class="btn-row spaced-top">
-        <button type="button" class="btn btn-primary" data-checkout="gumroadBundle">Buy Both Packs — Card / PayPal ($49)</button>
-        <button type="button" class="btn btn-primary" data-checkout="bundlePolygon">Buy Both Packs — Polygon USDC ($49)</button>
-        <button type="button" class="btn" data-checkout="bundleSolana">Buy Both Packs — Solana USDC ($49)</button>
+        <button type="button" class="btn btn-primary" data-checkout="gumroadBundle">Buy Both Packs — Card / PayPal ($9.90)</button>
+        <button type="button" class="btn btn-primary" data-checkout="bundlePolygon">Buy Both Packs — Polygon USDC ($9.90)</button>
+        <button type="button" class="btn" data-checkout="bundleSolana">Buy Both Packs — Solana USDC ($9.90)</button>
       </div>
     </section>
 
@@ -119,7 +127,7 @@
 
     <section class="section card" aria-labelledby="mor-heading">
       <h2 id="mor-heading">Merchant of Record, Compliance &amp; Support</h2>
-      <div class="callout">Live card, Apple Pay, and PayPal orders, receipts, and applicable sales tax / VAT are processed by <strong>Gumroad</strong> as Merchant of Record. Backup rails (<strong>Creem.io</strong> and <strong>Dodo Payments</strong>) activate once verification completes.</div>
+      <div class="callout">Live card, Apple Pay, and PayPal orders, receipts, and applicable sales tax / VAT are processed by <strong>Gumroad</strong> as Merchant of Record. <strong>Creem.io</strong> and <strong>Dodo Payments</strong> are pending approval.</div>
       <div class="callout callout-warn">Research &amp; Analytical Software Only — offline Python calculators and CSV templates; zero live trading hooks, zero fund custody, zero financial advice.</div>
       <p class="muted-copy spaced-top">Covered by our <a href="refund.html">14-day refund policy</a> for defective or inaccessible digital downloads. Review our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a> before ordering. Support contact: <span data-support-contact><a href="mailto:support@fundingedgetools.com">support@fundingedgetools.com</a></span> (or reply to your Creem.io receipt once live checkout opens).</p>
     </section>
@@ -153,7 +161,7 @@
       </nav>
     </div>
   </footer>
-  <script src="assets/monetization.config.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/monetization.config.js?v=20270102"></script>
+  <script src="assets/app.js?v=20270102"></script>
 </body>
 </html>

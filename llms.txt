@@ -32,7 +32,7 @@ Sister Suite: https://polyedgelab.com/
 
 ## Legal & Pro Bundle
 
-- [Pro Research Toolkit ($29)](https://fundingedgetools.com/pro-toolkit.html): Offline Python/CSV toolkit live via Gumroad (card, Apple Pay, PayPal) and instant on-chain Polygon/Solana USDC; backup Creem.io Merchant of Record and Dodo Payments rails pending verification.
+- [Pro Research Toolkit ($5.99)](https://fundingedgetools.com/pro-toolkit.html) — Compare funding rates and prices across 248 exchange pairs. Preview five rows before you buy the offline Python tools and 120 days of data.
 - [Crypto Funding Arb & Boros MCP (Apify Store)](https://apify.com/breathtaking_tourist/crypto-funding-arb-mcp) ([GitHub](https://github.com/diyqiao/crypto-funding-arb-mcp)): 6-venue funding spreads, Pendle Boros fixed-rate arb, and liquidation stress ($0.001-$0.005/call).
 - [DeFi Stablecoin Yield & Pendle PT MCP (Apify Store)](https://apify.com/breathtaking_tourist/defi-stable-yield-mcp) ([GitHub](https://github.com/diyqiao/defi-stable-yield-mcp)): DeFiLlama tiered stablecoin yields, Pendle v2 fixed PT markets, and HLP allocator ($0.001-$0.003/call).
 - [Polymarket CLOB Edge MCP (Apify Store)](https://apify.com/breathtaking_tourist/polymarket-clob-edge-mcp) ([GitHub](https://github.com/diyqiao/polymarket-clob-edge-mcp)): CLOB orderbook scanning, VWAP edge sizing, rewards safety, and NegRisk arb ($0.002-$0.004/call).

@@ -7,4 +7,4 @@ Offline Python 3.10+ perpetual funding-rate research toolkit paired with a sanit
 - **LOCO (leave-one-coin-out) concentration study** (14 rows)
 - Pure stdlib CLI (`empirical-audit`, `pair-rank`, APR/APY normalizer, Perp vs CFD crossover) + `RESEARCH_HANDBOOK.txt`
 
-Links: [Site](https://fundingedgetools.com/pro-toolkit.html) | [Gumroad ($29)](https://quantedgelab.gumroad.com/l/fundingedge-pro-toolkit) | [Releases](https://github.com/diyqiao/fundingedge-tools/releases/tag/v2.0.0)
+[Download five sample rows (CSV)](assets/fundingedge-sample.csv) · [Site](https://fundingedgetools.com/pro-toolkit.html) | [Gumroad ($5.99)](https://quantedgelab.gumroad.com/l/fundingedge-pro-toolkit) | [Releases](https://github.com/diyqiao/fundingedge-tools/releases/tag/v2.0.0)
