@@ -52,10 +52,10 @@
 
   <main class="container">
     <section class="hero">
-      <span class="eyebrow">Live Instant USDC Checkout — Card Rail Pending</span>
+      <span class="eyebrow">Live Card, PayPal &amp; Instant USDC Checkout</span>
       <h1>FundingEdge Pro Research Toolkit ($29)</h1>
       <p class="lead">Move from single-contract browser checks to repeatable CSV batch runs. Pure Python standard library modules with unit tests and sample schedules — zero broker connections, zero wallet access, zero automated order execution.</p>
-      <div class="callout callout-ok">Checkout status: instant USDC checkout on Polygon PoS and Solana SPL is live with on-chain verification and 24-hour signed downloads. Creem.io and Paddle card rails remain pending merchant verification and never charge you while pending.</div>
+      <div class="callout callout-ok">Checkout status: global card, Apple Pay, and PayPal checkout is live via Gumroad with instant ZIP delivery. Instant USDC checkout on Polygon PoS and Solana SPL is also live with on-chain verification. Backup Dodo Payments and Creem.io rails remain pending verification.</div>
     </section>
 
     <section class="grid-2">
@@ -74,14 +74,15 @@
       <article class="card">
         <span class="badge badge-ok">Instant Delivery</span>
         <h2 class="spaced-top-sm">One-Time $29 Checkout Options</h2>
-        <p class="muted-copy">USDC transfers verify directly on-chain and unlock signed ZIP download links immediately. Managed via <code class="inline-code">assets/monetization.config.js</code>.</p>
+        <p class="muted-copy">Pay with Card, Apple Pay, or PayPal via Gumroad, or verify native USDC directly on-chain for immediate signed ZIP links. Managed via <code class="inline-code">assets/monetization.config.js</code>.</p>
         <div class="btn-row spaced-top" style="flex-direction:column;align-items:stretch">
+          <button type="button" class="btn btn-primary" data-checkout="gumroadPro">Card / PayPal / Apple Pay — Gumroad ($29)</button>
           <button type="button" class="btn btn-primary" data-checkout="usdcPolygon">Instant USDC — Polygon PoS ($29)</button>
           <button type="button" class="btn btn-primary" data-checkout="usdcSolana">Instant USDC — Solana SPL ($29)</button>
-          <button type="button" class="btn" data-checkout="creemPro">Creem.io MoR Checkout ($29 — Card / Apple Pay, Pending)</button>
-          <button type="button" class="btn" data-checkout="paddlePro">Backup MoR — Paddle Checkout ($29, Pending)</button>
+          <button type="button" class="btn" data-checkout="dodoPro">Backup Card Rail — Dodo Payments ($29, Pending)</button>
+          <button type="button" class="btn" data-checkout="creemPro">Creem.io MoR Checkout ($29, Pending)</button>
         </div>
-        <p class="muted-copy spaced-top">Instant crypto rails accept native Polygon USDC or Solana SPL USDC ($28.50 minimum). Card MoR rail pending: Creem.io (3.9% + $0.40) and backup Paddle (5% + $0.50).</p>
+        <p class="muted-copy spaced-top">Gumroad delivers the v1.0 ZIP immediately on checkout. Crypto rails accept native Polygon USDC or Solana SPL USDC ($28.50 minimum). Backup Dodo Payments and Creem.io rails are pending review.</p>
       </article>
     </section>
 
@@ -90,6 +91,7 @@
       <h2 id="bundle-heading" class="spaced-top-sm">Cross-Pack Quant Research Bundle ($49)</h2>
       <p class="muted-copy">Includes both the <strong>FundingEdge Pro Research Toolkit</strong> and the <a href="https://polyedgelab.com/pro-toolkit.html">PolyEdge Pro Research Toolkit</a> (Gamma/CLOB/Data API v2 read-only scanner, NegRisk VWAP simulator, SQLite paper ledger, and GPU calibration notebooks) in one on-chain verification — $49 instead of $58 separately.</p>
       <div class="btn-row spaced-top">
+        <button type="button" class="btn btn-primary" data-checkout="gumroadBundle">Buy Both Packs — Card / PayPal ($49)</button>
         <button type="button" class="btn btn-primary" data-checkout="bundlePolygon">Buy Both Packs — Polygon USDC ($49)</button>
         <button type="button" class="btn" data-checkout="bundleSolana">Buy Both Packs — Solana USDC ($49)</button>
       </div>
@@ -107,7 +109,7 @@
 
     <section class="section card" aria-labelledby="mor-heading">
       <h2 id="mor-heading">Merchant of Record, Compliance &amp; Support</h2>
-      <div class="callout">When live checkout opens, payments, receipts, and applicable sales tax / VAT are processed by <strong>Creem.io</strong> as Merchant of Record.</div>
+      <div class="callout">Live card, Apple Pay, and PayPal orders, receipts, and applicable sales tax / VAT are processed by <strong>Gumroad</strong> as Merchant of Record. Backup rails (<strong>Creem.io</strong> and <strong>Dodo Payments</strong>) activate once verification completes.</div>
       <div class="callout callout-warn">Research &amp; Analytical Software Only — offline Python calculators and CSV templates; zero live trading hooks, zero fund custody, zero financial advice.</div>
       <p class="muted-copy spaced-top">Covered by our <a href="refund.html">14-day refund policy</a> for defective or inaccessible digital downloads. Review our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a> before ordering. Support contact: <span data-support-contact><a href="mailto:support@fundingedgetools.com">support@fundingedgetools.com</a></span> (or reply to your Creem.io receipt once live checkout opens).</p>
     </section>
