@@ -530,6 +530,32 @@ code {
   background: var(--danger);
 }
 
+/* Keep each horizon and its amount together on narrow calculators. */
+#fc-chart .bar-col {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 740px) {
+  #fc-chart {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: auto;
+    gap: 16px 8px;
+  }
+
+  #fc-chart .bar-col {
+    height: 136px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 374px) {
+  #fc-chart { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .bar-fill.pos {
   background: var(--pos);
 }
@@ -840,7 +866,7 @@ code {
 }
 
 /* Keep pricing and the first payment option below the sticky navigation. */
-#buy-toolkit { scroll-margin-top: 90px; }
+#buy-toolkit { scroll-margin-top: 128px; }
 #buy-toolkit ~ .btn-row .btn,
 #bundle-heading ~ .btn-row .btn { min-height: 44px; }
 .checkout-other { margin-top: 14px; }
